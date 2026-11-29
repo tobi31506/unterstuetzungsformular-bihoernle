@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Unterstützungsformular (Test)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: linear-gradient(rgba(17, 43, 35, .3), rgba(17, 43, 35, .48)), url("/images/Stuff/waldhintergrund.svg") center / cover fixed; color: #1f2a24; }
+    .testbanner { background: #b3261e; color: #fff; text-align: center; padding: 12px 16px; font-weight: 700; letter-spacing: .02em; }
+    main { max-width: 700px; margin: 32px auto; padding: 0 16px 40px; }
+    .card { background: rgba(255, 253, 248, .97); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; padding: 28px; box-shadow: 0 18px 55px rgba(8, 29, 22, .3); }
+    .brand { margin: 0 0 26px; text-align: center; }
+    .brand img { display: block; width: min(250px, 100%); height: auto; margin: 0 auto 18px; border-radius: 12px; box-shadow: 0 5px 18px rgba(22, 38, 31, .12); }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #183c2c; }
+    p.lead { max-width: 560px; margin: 0 auto; color: #4a5a50; }
+    fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+    legend { font-weight: 700; margin-bottom: 10px; color: #2e5d3f; }
+    label { display: block; font-size: .9rem; margin: 10px 0 4px; }
+    input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number] {
+      width: 100%; padding: 10px; border: 1px solid #b9c4bc; border-radius: 8px; font-size: 1rem;
+    }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    .row .plz { flex: 0 0 120px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: .92rem; }
+    .check input { margin-top: 3px; }
+    button { width: 100%; padding: 14px; border: 0; border-radius: 8px; background: #2e5d3f; color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #254c33; }
+    .hint { font-size: .82rem; color: #5b6b61; margin-top: 12px; }
+    #fallback { margin-top: 20px; padding: 16px; border: 2px dashed #2e5d3f; border-radius: 10px; background: #f0f6f2; }
+    #fallback h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    #fallback textarea { width: 100%; height: 220px; padding: 10px; border: 1px solid #b9c4bc; border-radius: 8px; font: .9rem/1.4 monospace; }
+    #fallback .copy { width: auto; padding: 8px 14px; font-size: .9rem; margin: 6px 6px 6px 0; background: #fff; color: #2e5d3f; border: 1px solid #2e5d3f; }
+    #fallback .copy:hover { background: #e3eee7; }
+    @media (max-width: 600px) {
+      body { background-attachment: scroll; }
+      main { margin: 18px auto; padding-right: 12px; padding-left: 12px; }
+      .card { padding: 20px 16px; border-radius: 16px; }
+      .brand img { width: min(210px, 82%); }
+      .row { flex-direction: column; gap: 0; }
+      .row .plz { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="testbanner">Das ist nur für Testzwecke – bitte keine echten Daten eingeben!</div>
+
+  <main>
+    <div class="card">
+      <header class="brand">
+        <img src="/images/Stuff/logo-bi-hoernle.png" alt="BI Hörnle – Windkraft mit Verstand">
+        <h1>Unterstützungsformular</h1>
+        <p class="lead">Fülle das Formular aus. Beim Absenden öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht an den Verein. Du bekommst eine Kopie an deine angegebene E-Mail-Adresse. Du musst die Mail nur noch abschicken.</p>
+      </header>
+
+      <form id="antrag" novalidate>
+        <fieldset>
+          <legend>1. Angaben zur Person</legend>
+          <div class="row">
+            <div><label for="vorname">Vorname *</label><input type="text" id="vorname" required></div>
+            <div><label for="nachname">Nachname *</label><input type="text" id="nachname" required></div>
+          </div>
+          <label for="strasse">Straße, Hausnummer *</label>
+          <input type="text" id="strasse" required>
+          <div class="row">
+            <div class="plz"><label for="plz">PLZ *</label><input type="text" id="plz" inputmode="numeric" pattern="[0-9]{5}" required></div>
+            <div><label for="ort">Ort *</label><input type="text" id="ort" required></div>
+          </div>
+          <label for="email">E-Mail *</label>
+          <input type="email" id="email" required>
+          <label for="telefon">Telefon (optional)</label>
+          <input type="tel" id="telefon">
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Finanzielle Unterstützung</legend>
+          <label class="check"><input type="radio" id="mitUnterstuetzung" name="unterstuetzung" value="mit" required>
+            <span>Ich unterstütze mit finanzieller Beteiligung von <input type="number" id="betrag" step="5" min="0" placeholder="0,00" style="display:inline-block; width: 140px; margin: 0 4px;" aria-label="Betrag in Euro"> EUR.</span></label>
+          <label class="check"><input type="radio" id="ohneUnterstuetzung" name="unterstuetzung" value="ohne">
+            <span>Ich unterstütze ohne finanzielle Beteiligung.</span></label>
+          <p class="hint" style="margin: 8px 0 0;">Ich überweise den Betrag auf das eingerichtete Treuhandkonto bei der Kreissparkasse Winnenden.<br>
+            Name: Jürgen Fuchs (BI Hörnle)<br>
+            IBAN: DE45 6025 0010 0015 2368 83<br>
+            BIC: SOLADES1WBN</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Einwilligungen</legend>
+          <label class="check"><input type="checkbox" id="datenschutz" required>
+            <span>Ich willige ein, dass meine Daten zur Bearbeitung meiner Unterstützungszusage gespeichert und verarbeitet werden. Keine Weitergabe an Dritte, jederzeit widerrufbar. *</span></label>
+        </fieldset>
+
+        <button type="submit">E-Mail vorbereiten</button>
+        <p class="hint">* Pflichtfeld.</p>
+      </form>
+
+      <div id="fallback" hidden>
+        <h2>Hat sich dein E-Mail-Programm nicht geöffnet?</h2>
+        <p class="hint" style="margin-top:0">Kein Problem: Kopiere die Angaben und schicke sie selbst per E-Mail (z. B. über Gmail oder GMX).</p>
+        <p><b>An:</b> <span id="fbAn"></span> <button type="button" class="copy" data-copy="fbAn">Adresse kopieren</button></p>
+        <p><b>Kopie (CC) an dich:</b> <span id="fbKopie"></span> <button type="button" class="copy" data-copy="fbKopie">Adresse kopieren</button></p>
+        <p><b>Betreff:</b> <span id="fbBetreff"></span> <button type="button" class="copy" data-copy="fbBetreff">Betreff kopieren</button></p>
+        <textarea id="fbText" readonly></textarea>
+        <button type="button" class="copy" data-copy="fbText">Text kopieren</button>
+        <span id="fbOk" class="hint" role="status"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Empfänger hier anpassen:
+    var EMPFAENGER = "tobias.pfeiffer@freenet.de";
+    var betragEingabe = document.getElementById("betrag");
+    var mitUnterstuetzung = document.getElementById("mitUnterstuetzung");
+
+    betragEingabe.addEventListener("input", function () {
+      mitUnterstuetzung.checked = true;
+    });
+
+    document.getElementById("antrag").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var formular = e.currentTarget;
+      var ungueltigesFeld = Array.prototype.find.call(formular.querySelectorAll("input, select, textarea"), function (feld) {
+        var eingabe = feld.validity;
+        var freierBetrag = feld === betragEingabe && eingabe.stepMismatch && !eingabe.rangeUnderflow && !eingabe.badInput;
+        return !eingabe.valid && !freierBetrag;
+      });
+      if (ungueltigesFeld) {
+        ungueltigesFeld.reportValidity();
+        return;
+      }
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var unterstuetzung = document.querySelector('input[name="unterstuetzung"]:checked');
+      var betrag = v("betrag");
+      if (unterstuetzung && unterstuetzung.value === "mit" && !betrag) {
+        alert("Bitte gib den gewünschten Unterstützungsbetrag ein.");
+        document.getElementById("betrag").focus();
+        return;
+      }
+      var finanzielleUnterstuetzung = "Ich unterstütze ohne finanzielle Beteiligung.";
+      if (unterstuetzung && unterstuetzung.value === "mit") {
+        finanzielleUnterstuetzung = "Ich unterstütze mit finanzieller Beteiligung von " + betrag + " EUR.\r\n" +
+          "Ich überweise den Betrag auf das eingerichtete Treuhandkonto bei der Kreissparkasse Winnenden.\r\n" +
+          "Name: Jürgen Fuchs (BI Hörnle)\r\n" +
+          "IBAN: DE45 6025 0010 0015 2368 83\r\n" +
+          "BIC: SOLADES1WBN";
+      }
+      var zeilen = [
+        "TESTUNTERSTÜTZUNGSFORMULAR – nur für Testzwecke",
+        "",
+        "Vorname: " + v("vorname"),
+        "Nachname: " + v("nachname"),
+        "Straße, Hausnummer: " + v("strasse"),
+        "PLZ / Ort: " + v("plz") + " " + v("ort"),
+        "E-Mail: " + v("email"),
+        "Telefon: " + (v("telefon") || "-"),
+        "",
+        "Finanzielle Unterstützung:",
+        finanzielleUnterstuetzung,
+        "",
+        "Ich willige ein die Speicherung und Verarbeitung meiner Daten zur Bearbeitung meiner Unterstützungszusage ein."
+      ];
+      var betreff = "Unterstützungsformular (Test) – " + v("vorname") + " " + v("nachname");
+      var text = zeilen.join("\r\n");
+
+      // Ausweichlösung anzeigen
+      document.getElementById("fbAn").textContent = EMPFAENGER;
+      document.getElementById("fbKopie").textContent = v("email");
+      document.getElementById("fbBetreff").textContent = betreff;
+      document.getElementById("fbText").value = text;
+      var fb = document.getElementById("fallback");
+      fb.hidden = false;
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      // Versuch, das Mailprogramm zu öffnen
+      window.location.href = "mailto:" + EMPFAENGER +
+        "?cc=" + encodeURIComponent(v("email")) +
+        "&subject=" + encodeURIComponent(betreff) +
+        "&body=" + encodeURIComponent(text);
+    });
+
+    // Kopieren-Buttons
+    document.querySelectorAll("#fallback .copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        var inhalt = el.value !== undefined ? el.value : el.textContent;
+        var ok = function () { document.getElementById("fbOk").textContent = "Kopiert ✓"; };
+        var fehler = function () {
+          if (el.select) { el.select(); }
+          document.getElementById("fbOk").textContent = "Bitte manuell kopieren (Strg+C).";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inhalt).then(ok, fehler);
+        } else { fehler(); }
+      });
+    });
+  </script>
+</body>
+</html>
